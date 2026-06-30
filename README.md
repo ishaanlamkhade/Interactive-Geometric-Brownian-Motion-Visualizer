@@ -1,6 +1,6 @@
 # Geometric Brownian Motion Simulator
 
-An interactive simulator for visualising asset price paths under the Geometric Brownian Motion model — the mathematical backbone of Black-Scholes and much of classical quantitative finance.
+An interactive simulator for visualising asset price paths under the Geometric Brownian Motion model, the mathematical backbone of Black-Scholes and much of classical quantitative finance.
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange) ![Libraries](https://img.shields.io/badge/numpy%20%7C%20pandas%20%7C%20matplotlib%20%7C%20ipywidgets-lightgrey)
 
@@ -10,11 +10,11 @@ An interactive simulator for visualising asset price paths under the Geometric B
 
 **Continuous form:**
 
-$$\frac{dS_t}{S_t} = (r + \sigma\lambda)\,dt + \sigma\,dW_t$$
+$$\frac{dS_t}{S_t} = (r + \sigma\lambda)dt + \sigma dW_t$$
 
 **Discrete simulation (Euler–Maruyama):**
 
-$$\frac{S_{t+dt} - S_t}{S_t} = \mu\,dt + \sigma\sqrt{dt}\,\xi_t, \qquad \xi_t \sim \mathcal{N}(0,1)$$
+$$\frac{S_{t+dt} - S_t}{S_t} = \mu dt + \sigma\sqrt{dt}\xi_t, \qquad \xi_t \sim \mathcal{N}(0,1)$$
 
 | Parameter | Meaning |
 |-----------|---------|
@@ -35,9 +35,9 @@ Each simulated path's percentage return at every timestep equals the expected dr
 - **Interactive parameter controls** via `ipywidgets` sliders (no code changes needed):
   - Drift $\mu$ (−20% to +20%)
   - Volatility $\sigma$ (0% to 50%)
-  - Simulation horizon (1–30 years)
-  - Number of paths (1–1,000)
-  - Starting price $S_0$
+  - Simulation horizon (1 to 30 years)
+  - Number of paths (1 to 1,000)
+  - Starting price $S_0$ ($1 to $1000)
 - **Dual-panel visualisation** — price paths on the left, terminal wealth distribution histogram on the right, sharing a common price axis
 - **Analytical baseline** — dashed horizontal line marking the initial price for immediate gain/loss reference
 
@@ -75,22 +75,10 @@ Run all cells. The final cell renders the interactive widget — use the sliders
 
 ```
 gbm-simulator/
-├── interactive_gbm_simulator.ipynb   # Main notebook
+├── interactive_gbm_simulator.ipynb
 └── README.md
 ```
 
----
-
-## Next Steps
-
-This simulator is the foundation for a broader quant finance project series:
-
-- [ ] Overlay the theoretical log-normal PDF on the terminal wealth histogram
-- [ ] Add a Sharpe ratio / risk-premium decomposition panel
-- [ ] Extend to mean-reverting processes (Ornstein–Uhlenbeck) for comparison
-- [ ] Parameter estimation from real OHLCV data (historical $\mu$, $\sigma$)
-
----
 
 ## References
 
